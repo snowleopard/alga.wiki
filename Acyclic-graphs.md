@@ -12,10 +12,7 @@ as well as a few commercial users of the library.
 In particular, the result should be a type-safe abstraction,
 that makes it easier to work with algorithms like `scc` or `topSort`
 as has been remarked in [some](https://github.com/snowleopard/alga/issues/152)
-[issues](https://github.com/snowleopard/alga/issues/154).
-
-There will be question in the document, with the actual question prepended by **Question:**.
-The questions are discussion topics and anybody is welcome to answer (ideally by opening an issue to continue the discussion).
+[issues](https://github.com/snowleopard/alga/issues/154)
 
 # Requirements
 
@@ -60,8 +57,7 @@ See: https://gist.github.com/adithyaov/f87b5b496fd88ef91cfe438dfaf3a955
 
 **Question:** Is this kind of an implementation acceptable?
 
-**Question:** There no type checking here and we only care about the structure of the graph.
-              What is the point of having a generic implementation?
+**Problem:** The main problem is that, in a way, to create the graph one needs to know the topological sorting of the graph itself. So for implementing something like `scc` one needs to topologically sort the strongly connected components and then construct the graph! 
 
 ```haskell
 data AcyclicMonad a
