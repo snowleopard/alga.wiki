@@ -14,6 +14,9 @@ that makes it easier to work with algorithms like `scc` or `topSort`
 as has been remarked in [some](https://github.com/snowleopard/alga/issues/152)
 [issues](https://github.com/snowleopard/alga/issues/154).
 
+There will be question in the document, with the actual question prepended by **Question**.
+The questions are discussion topics and anybody is welcome to answer (ideally by opening an issue to continue the discussion).
+
 # Requirements
 
 An abstract data type for acyclic graphs should first be provided in the module
@@ -36,9 +39,31 @@ TODO: Add small example.
 
 ## Construct an acyclic graph via the "acyclic monad"
 
-TODO: Add a description of the idea.
+The basic idea in this method is to incrementally build the graph
+The safety comes from the fact that one can only define edges only when the vertex is being defined.
+The directed edges can only be towards vertices which have been defined previously.
+One can notice an implicit ordering on vertices in this case.
+The structure of the graph is the main property in consideration here.
+Any kind of generic implementation will be treated as vertex labels.
+
+For eg,
+```
+graph = do
+  x1 <- vertex "x1"
+  x2 <- vertex "x1"
+  return ()
+```
+In the example above `x1` and `x2` are not the same vertices.
+They are 2 different vertices with the same label.
 
 See: https://gist.github.com/adithyaov/f87b5b496fd88ef91cfe438dfaf3a955
+
+**Question:** Is this kind of an implementation acceptable?
+
+**Question:** There no type checking here and we only care about the structure of the graph.
+              What is the point of having a generic implementation?
+
+**Question** How do you expect `scc` would look like in this case?
 
 ```haskell
 data AcyclicMonad a
