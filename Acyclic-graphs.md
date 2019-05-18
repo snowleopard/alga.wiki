@@ -14,7 +14,7 @@ that makes it easier to work with algorithms like `scc` or `topSort`
 as has been remarked in [some](https://github.com/snowleopard/alga/issues/152)
 [issues](https://github.com/snowleopard/alga/issues/154).
 
-There will be question in the document, with the actual question prepended by **Question**.
+There will be question in the document, with the actual question prepended by **Question:**.
 The questions are discussion topics and anybody is welcome to answer (ideally by opening an issue to continue the discussion).
 
 # Requirements
@@ -62,8 +62,6 @@ See: https://gist.github.com/adithyaov/f87b5b496fd88ef91cfe438dfaf3a955
 
 **Question:** There no type checking here and we only care about the structure of the graph.
               What is the point of having a generic implementation?
-
-**Question** How do you expect `scc` would look like in this case?
 
 ```haskell
 data AcyclicMonad a
