@@ -12,7 +12,7 @@ as well as a few commercial users of the library.
 In particular, the result should be a type-safe abstraction,
 that makes it easier to work with algorithms like `scc` or `topSort`
 as has been remarked in [some](https://github.com/snowleopard/alga/issues/152)
-[issues](https://github.com/snowleopard/alga/issues/154)
+[issues](https://github.com/snowleopard/alga/issues/154).
 
 # Requirements
 
@@ -55,9 +55,13 @@ They are 2 different vertices with the same label.
 
 See: https://gist.github.com/adithyaov/f87b5b496fd88ef91cfe438dfaf3a955
 
-**Question:** Is this kind of an implementation acceptable?
+**Question (Adithya):** Is this kind of an implementation acceptable?
 
-**Problem:** The main problem is that, in a way, to create the graph one needs to know the topological sorting of the graph itself. So for implementing something like `scc` one needs to topologically sort the strongly connected components and then construct the graph! 
+**Response (Andrey):** I don't know: this is a question to be answered by you during GSoC. Your task is to implement the function `runAcyclicMonad`, whose type signature is given below, so that the resulting `Acyclic.AdjacencyMap` is guaranteed to be `consistent`. If you succeed, then the answer is "Yes", if not, then the answer is "No". 
+
+**Problem (Adithya):** The main problem is that, in a way, to create the graph one needs to know the topological sorting of the graph itself. So for implementing something like `scc` one needs to topologically sort the strongly connected components and then construct the graph! 
+
+**Comment (Andrey):** I don't understand why `scc` is mixed into this requirement. This requirement has nothing to do with strongly connected components. The goal is to provide a way to construct acyclic graphs using `do`-notation. I don't know if this is achievable, but `scc` is not a part of this requirement at all.
 
 ```haskell
 data AcyclicMonad a
