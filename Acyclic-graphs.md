@@ -20,6 +20,19 @@ An abstract data type for acyclic graphs should first be provided in the module
 `Algebra.Graph.Acyclic.AdjacencyMap` designed to be imported qualified as `Acyclic`.
 We will therefore refer to the data type as `Acyclic.AdjacencyMap` in this page.
 
+Here is a proposed definition for `Acyclic.AdjacencyMap`:
+
+```haskell
+module Algebra.Graph.Acyclic.AdjacencyMap where
+
+import qualified Algebra.Graph.AdjacencyMap as AM
+
+newtype AdjacencyMap a = AAM { aam :: AM.AdjacencyMap a }
+
+consistent :: Ord a => AdjacencyMap a -> Bool
+consistent (AAM m) = AM.consistent m && AM.isAcyclic m
+```
+
 General adjacency maps will be referred to as `AdjacencyMap` and non-empty adjacency
 maps as `NonEmpty.AdjacencyMap`.
 
