@@ -91,6 +91,14 @@ connectD :: Acyclic.AdjacencyMap a -> Acyclic.AdjacencyMap b -> Acyclic.Adjacenc
 
 I'm not entirely sure how useful these will be in practice, but they are cheap to add, so why not.
 
+## Construct via transitive closure (medium priority)
+
+A transitive closure of an acyclic graph is acyclic, so we can support `transitiveClousre`:
+
+```haskell
+transitiveClosure :: Ord a => Acyclic.AdjacencyMap a -> Acyclic.AdjacencyMap a
+```
+
 ## Construct an acyclic graph via the "acyclic monad" (low priority)
 
 The priority of this requirement is low, because it seems to work only for graphs that are fixed at compile time. (**Andrey:** Is this really true?)
