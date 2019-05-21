@@ -36,7 +36,7 @@ consistent (AAM m) = AM.consistent m && AM.isAcyclic m
 General adjacency maps will be referred to as `AdjacencyMap` and non-empty adjacency
 maps as `NonEmpty.AdjacencyMap`.
 
-## Construct an acyclic graph via the SCC algorithm
+## Construct an acyclic graph via the SCC algorithm (high priority)
 
 The SCC algorithm guarantees the absence of cycles in the component graph, so it is
 a natural choice for an acyclic graph construction primitive.
@@ -47,7 +47,53 @@ scc :: Ord a => AdjacencyMap a -> Acyclic.AdjacencyMap (NonEmpty.AdjacencyMap a)
 
 TODO: Add small example.
 
-## Construct an acyclic graph via the "acyclic monad"
+## Construct from an algebraic graph and a partial order (high priority)
+
+TODO: Add a description of the idea.
+
+```haskell
+type PartialOrder a = a -> a -> Bool
+
+fromGraph :: Ord a => PartialOrder a -> Graph a -> Acyclic.AdjacencyMap a
+```
+
+Example:
+
+Here is a simple example where we do have a partial order in advance:
+* Every object file depends only on C source files: `file.c` < `file.o`.
+* Every executable depends only on object files: `file.o` < `file.exe`.
+
+Here we could just use `<` from the derived `Ord` instance for the extension data type:
+
+```haskell
+data Extension = C | O | Exe deriving (Eq, Ord)
+
+type File = (FilePath, Extension)
+
+partialOrder :: PartialOrder File
+partialOrder (_, x) (_, y) = x < y
+```
+
+I find this a convincing example, where we can have a type-safe construction of an acyclic graph thanks to some domain knowledge.
+
+## Basic graph construction primitives (medium priority)
+
+We could easily support the following graph construction primitives:
+
+```haskell
+empty :: Acyclic.AdjacencyMap a
+vertex :: a -> Acyclic.AdjacencyMap a
+vertices :: [a] -> Acyclic.AdjacencyMap a
+-- D stands for "disjoint"
+overlayD :: Acyclic.AdjacencyMap a -> Acyclic.AdjacencyMap b -> Acyclic.AdjacencyMap (Either a b)
+connectD :: Acyclic.AdjacencyMap a -> Acyclic.AdjacencyMap b -> Acyclic.AdjacencyMap (Either a b)
+```
+
+I'm not entirely sure how useful these will be in practice, but they are cheap to add, so why not.
+
+## Construct an acyclic graph via the "acyclic monad" (low priority)
+
+The priority of this requirement is low, because it seems to work only for graphs that are fixed at compile time. (**Andrey:** Is this really true?)
 
 The basic idea in this method is to incrementally build the graph
 The safety comes from the fact that one can only define edges only when the vertex is being defined.
@@ -85,36 +131,7 @@ runAcyclicMonad :: Ord a => AcyclicMonad a -> Acyclic.AdjacencyMap a
 
 TODO: Add example.
 
-## Construct from an algebraic graph
-
-TODO: Add a description of the idea.
-
-```haskell
-type PartialOrder a = a -> a -> Bool
-
-fromGraph :: Ord a => PartialOrder a -> Graph a -> Acyclic.AdjacencyMap a
-```
-
-Example:
-
-Here is a simple example where we do have a partial order in advance:
-* Every object file depends only on C source files: `file.c` < `file.o`.
-* Every executable depends only on object files: `file.o` < `file.exe`.
-
-Here we could just use `<` from the derived `Ord` instance for the extension data type:
-
-```haskell
-data Extension = C | O | Exe deriving (Eq, Ord)
-
-type File = (FilePath, Extension)
-
-partialOrder :: PartialOrder File
-partialOrder (_, x) (_, y) = x < y
-```
-
-I find this a convincing example, where we can have a type-safe construction of an acyclic graph thanks to some domain knowledge.
-
-## Deconstruct obtaining a topological sort
+## Deconstruct obtaining a topological sort (high priority)
 
 Since the graph is acyclic, we are guaranteed that it can be topologically sorted:
 
