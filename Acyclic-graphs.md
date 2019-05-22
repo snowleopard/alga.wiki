@@ -53,9 +53,9 @@ TODO: Add small example.
 
 TODO: Add a description of the idea.
 
-**Question (Adithya):** Is `Graph` from `Data.Graph` defined in containers or the `Algebra.Graph` defined in alga?
-
 ```haskell
+import Algebra.Graph
+
 type PartialOrder a = a -> a -> Bool
 
 fromGraph :: Ord a => PartialOrder a -> Graph a -> Acyclic.AdjacencyMap a
