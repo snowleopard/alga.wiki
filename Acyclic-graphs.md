@@ -26,11 +26,13 @@ Here is a proposed definition for `Acyclic.AdjacencyMap`:
 module Algebra.Graph.Acyclic.AdjacencyMap where
 
 import qualified Algebra.Graph.AdjacencyMap as AM
+import qualified Algebra.Graph.AdjacencyMap.Algorithm as AMA
+import qualified Algebra.Graph.AdjacencyMap.Internal as AMI
 
 newtype AdjacencyMap a = AAM { aam :: AM.AdjacencyMap a }
 
 consistent :: Ord a => AdjacencyMap a -> Bool
-consistent (AAM m) = AM.consistent m && AM.isAcyclic m
+consistent (AAM m) = AMI.consistent m && AMA.isAcyclic m
 ```
 
 General adjacency maps will be referred to as `AdjacencyMap` and non-empty adjacency
