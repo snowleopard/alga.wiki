@@ -61,6 +61,8 @@ type PartialOrder a = a -> a -> Bool
 fromGraph :: Ord a => PartialOrder a -> Graph a -> Acyclic.AdjacencyMap a
 ```
 
+Note that the user of this function must provide a valid **strict partial order**, which satisfies the axioms of **irreflexivity** and **transitivity**. If the user violates this, the function may return a cyclic graph.
+
 **Adithya:** Should `fromGraph` create all possible edges satisfying the partial order or filter edges in the given graph using the partial order?
 
 **Adithya:** We can still create a cyclic graph though. For eg, with `partialOrder x y = True` we can create cyclic graphs.
