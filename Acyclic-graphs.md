@@ -90,6 +90,10 @@ partialOrder (_, x) (_, y) = x < y
 
 I find this a convincing example, where we can have a type-safe construction of an acyclic graph thanks to some domain knowledge.
 
+## Construct via Cartesian product (medium priority)
+
+The Cartesian product of two acyclic graphs is acyclic, so let's add `box` to the API.
+
 ## Basic graph construction primitives (medium priority)
 
 We could easily support the following graph construction primitives:
