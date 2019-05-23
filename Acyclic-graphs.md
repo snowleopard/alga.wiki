@@ -63,9 +63,13 @@ fromGraph :: Ord a => PartialOrder a -> Graph a -> Acyclic.AdjacencyMap a
 
 Note that the user of this function must provide a valid **strict partial order**, which satisfies the axioms of **irreflexivity** and **transitivity**. If the user violates this, the function may return a cyclic graph.
 
-**Adithya:** Should `fromGraph` create all possible edges satisfying the partial order or filter edges in the given graph using the partial order?
+**Question (Adithya):** Should `fromGraph` create all possible edges satisfying the partial order or filter edges in the given graph using the partial order?
 
-**Adithya:** We can still create a cyclic graph though. For eg, with `partialOrder x y = True` we can create cyclic graphs.
+**Response (Andrey):** I think we should use exactly the definition from your proposal and [this comment](https://github.com/snowleopard/alga/issues/154#issuecomment-476909489).
+
+**Question (Adithya):** We can still create a cyclic graph though. For eg, with `partialOrder x y = True` we can create cyclic graphs.
+
+**Response (Andrey):** Yes. See a note I added above: `partialOrder x y = True` is not a valid strict partial order.
 
 Example:
 
