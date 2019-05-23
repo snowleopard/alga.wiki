@@ -61,6 +61,8 @@ type PartialOrder a = a -> a -> Bool
 fromGraph :: Ord a => PartialOrder a -> Graph a -> Acyclic.AdjacencyMap a
 ```
 
+**Adithya:** Should `fromGraph` create all possible edges satisfying the partial order or filter edges in the given graph using the partial order?
+
 Example:
 
 Here is a simple example where we do have a partial order in advance:
