@@ -62,6 +62,7 @@ fromGraph :: Ord a => PartialOrder a -> Graph a -> Acyclic.AdjacencyMap a
 ```
 
 **Adithya:** Should `fromGraph` create all possible edges satisfying the partial order or filter edges in the given graph using the partial order?
+
 **Adithya:** I suggest using `Ordering` instead of `Bool` as we can still create a cyclic graph. For eg, with `partialOrder x y = True` we can create cyclic graphs.
 
 Example:
