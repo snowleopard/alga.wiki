@@ -1,6 +1,4 @@
-This page is for discussing and tracking the ongoing development of support for bipartite graphs.
-
-**Andrey:** Are we talking about directed or undirected graphs here (or both)? I think bipartite graphs are usually undirected, but it's currently not clear what our goal is. Please clarify, ideally right here at the beginning. This will have a big effect on internal invariants and conversions.
+This page is for discussing and tracking the ongoing development of support for **undirected** bipartite graphs.
 
 # Requirements
 
@@ -11,12 +9,16 @@ Here is a suggested definition for the `AdjacencyMap`
 ```Haskell
 module Algebra.Graph.Bipartite.AdjacencyMap where
 
-newtype AdjacencyMap a b = BAM { leftToRight :: Map a (Set b), rightToLeft :: Map b (Set a) }
+data AdjacencyMap a b = BAM { leftToRight :: Map a (Set b), rightToLeft :: Map b (Set a) }
 ```
 
-**Andrey:** This will have to be `data` since there are two fields. 
+The consistency check would have the following signature:
 
-**Andrey:** Could you add an implementation of `consistent` that checks all internal invariants? The invariant is not trivial, especially if we are talking about undirected bipartite graphs.
+```Haskell
+consistent :: (Ord a, Ord b) => AdjacencyMap a b -> Bool
+```
+
+This function should check that there is an edge `x` → `y` in `leftToRight` if and only if there is an edge `y` → `x` in `rightToLeft`.
 
 There should also be a construction function provided
 
@@ -67,23 +69,13 @@ import qualified Algebra.Graph.AdjacencyMap as AM
 -- Ignores the edges between left and right vertices
 fromGraph :: (Ord a, Ord b) => G.Graph (Either a b) -> AdjacencyMap a b
 
--- Discussion: Do we really need it?
-toGraph :: (Ord a, Ord b) => AdjacencyMap a b -> G.Graph (Either a b)
-
 -- Ignores the edges between left and right vertices
 fromAdjacencyMap :: (Ord a, Ord b) => AM.AdjacencyMap (Either a b) -> AdjacencyMap a b
 
 toAdjacencyMap :: (Ord a, Ord b) => AdjacencyMap a b -> AM.AdjacencyMap (Either a b)
-
--- Returns an edge between vertices of one part or a bipartite graph.
-graphBipartiteCheck :: (Ord a, Ord b) => G.Graph (Either a b) -> Either (a, b) (AdjacencyMap a b)
-
-adjacencyMapBipartiteCheck :: (Ord a, Ord b) => AM.AdjacencyMap (Either a b) -> Either (a, b) (AdjacencyMap a b)
 ```
 
-**Andrey:** I don't think we need `toGraph` yet, although at some point we might want to implement the instance `ToGraph (AdjacencyMap (Either a b))`, and then it would become useful. 
-
-**Andrey:** I'm not convinced we need `graphBipartiteCheck` or `adjacencyMapBipartiteCheck`. Also, I think their type signature is not right -- it should be something like: `Either (a, a) (Either (b, b) ...)`.
+## Checking graph for being bipartite
 
 **Andrey:** There is an interesting algorithm lurking somewhere here, which would detect whether a graph is actually bipartite and will split it in parts. Something like this:
 
@@ -91,16 +83,7 @@ adjacencyMapBipartiteCheck :: (Ord a, Ord b) => AM.AdjacencyMap (Either a b) -> 
 toBipartite :: Graph a -> Maybe (Bipartite.AdjacencyMap a a)
 ```
 
-### Another bit of discussion
-
-We may provide some shortcuts for common combinations of functions above one may find useful, for example,
-
-```Haskell
-placeLabels :: Ord a => Graph a -> Graph (Either a a)
-placeLabels = toGraph . fromGraph
-```
-
-**Andrey:** I don't understand what this function does, please elaborate.
+**Vasily**: This is the part in which I was not very accurate. Indeed, I meant exactly this. I also thought that one may need some proof for the graph being not bipartite to return `Either ProofType (Bipartite.AdjacencyMap a a)`. The only one I can think of right now is returning an odd cycle, but it looks like it's too complicated and no one will ever need it. 
 
 ## Alga-style construction primitives
 
@@ -122,3 +105,9 @@ instance (Ord a, Ord b) => GC.Graph (AdjacencyMap a b) where
 ```
 
 Of course, `connect` connects only proper pairs of vertices.
+
+## `ToGraph` instance for `Bipartite.AdjacencyMap`
+
+Though minimal `ToGraph` instance only needs `toGraph` or `foldg` functions to be implemented, many other functions in this instance might be optimized for `Bipartite.AdjacencyMap`. This task is to detect these functions and implement them.
+
+**Note**: This is a large task and it should probably be split into subtasks before implementation.
