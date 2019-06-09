@@ -51,7 +51,9 @@ scc :: Ord a => AdjacencyMap a -> Acyclic.AdjacencyMap (NonEmpty.AdjacencyMap a)
 Example,
 
 ```haskell
-scc (3 * 1 * 4 * 1 * 5) == fromMaybe empty . toAcyclic $ edges
+import qualified Algebra.Graph.AdjacencyMap as AM
+
+scc (3 * 1 * 4 * 1 * 5) == fromMaybe empty . toAcyclic $ AM.edges
                              [ (NonEmpty.vertex 3,NonEmpty.vertex 5)
                              , (NonEmpty.vertex 3,NonEmpty.clique1 [1,4,1])
                              , (NonEmpty.clique1 [1,4,1],NonEmpty.vertex 5) ]
