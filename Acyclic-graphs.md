@@ -27,18 +27,19 @@ module Algebra.Graph.Acyclic.AdjacencyMap where
 
 import qualified Algebra.Graph.AdjacencyMap as AM
 import qualified Algebra.Graph.AdjacencyMap.Algorithm as AMA
-import qualified Algebra.Graph.AdjacencyMap.Internal as AMI
 
-newtype AdjacencyMap a = AAM { aam :: AM.AdjacencyMap a }
+newtype AdjacencyMap a = AAM { 
+  fromAcyclic :: AM.AdjacencyMap a
+  } deriving (Eq, Ord)
 
 consistent :: Ord a => AdjacencyMap a -> Bool
-consistent (AAM m) = AMI.consistent m && AMA.isAcyclic m
+consistent (AM m) = AM.consistent m && AM.isAcyclic m
 ```
 
 General adjacency maps will be referred to as `AdjacencyMap` and non-empty adjacency
 maps as `NonEmpty.AdjacencyMap`.
 
-## Construct an acyclic graph via the SCC algorithm (high priority)
+## Construct an acyclic graph via the SCC algorithm
 
 The SCC algorithm guarantees the absence of cycles in the component graph, so it is
 a natural choice for an acyclic graph construction primitive.
@@ -47,11 +48,21 @@ a natural choice for an acyclic graph construction primitive.
 scc :: Ord a => AdjacencyMap a -> Acyclic.AdjacencyMap (NonEmpty.AdjacencyMap a)
 ```
 
-TODO: Add small example.
+Example,
+
+```haskell
+scc (3 * 1 * 4 * 1 * 5) == fromMaybe empty . toAcyclic $ edges
+                             [ (NonEmpty.vertex 3,NonEmpty.vertex 5)
+                             , (NonEmpty.vertex 3,NonEmpty.clique1 [1,4,1])
+                             , (NonEmpty.clique1 [1,4,1],NonEmpty.vertex 5) ]
+```
 
 ## Construct from an algebraic graph and a partial order (high priority)
 
-TODO: Add a description of the idea.
+The basic idea of this kind of construction is that if the edges are restricted on the basis
+of ordering of the elements then it is impossible to construct a back edge and hence it is
+impossible to construct an acyclic graph. This order can be visualized as somewhat similar
+to the topological sorting itself.
 
 ```haskell
 import Algebra.Graph
@@ -62,14 +73,6 @@ fromGraph :: Ord a => PartialOrder a -> Graph a -> Acyclic.AdjacencyMap a
 ```
 
 Note that the user of this function must provide a valid **strict partial order**, which satisfies the axioms of **irreflexivity** and **transitivity**. If the user violates this, the function may return a cyclic graph.
-
-**Question (Adithya):** Should `fromGraph` create all possible edges satisfying the partial order or filter edges in the given graph using the partial order?
-
-**Response (Andrey):** I think we should use exactly the definition from your proposal and [this comment](https://github.com/snowleopard/alga/issues/154#issuecomment-476909489).
-
-**Question (Adithya):** We can still create a cyclic graph though. For eg, with `partialOrder x y = True` we can create cyclic graphs.
-
-**Response (Andrey):** Yes. See a note I added above: `partialOrder x y = True` is not a valid strict partial order.
 
 Example:
 
@@ -120,33 +123,29 @@ transitiveClosure :: Ord a => Acyclic.AdjacencyMap a -> Acyclic.AdjacencyMap a
 ## Construct an acyclic graph via the "acyclic monad" (low priority)
 
 The priority of this requirement is low, because it seems to work only for graphs that are fixed at compile time. (**Andrey:** Is this really true?)
+(**Adithya:** I cannot answer the yet, but seems to be the case.)
 
-The basic idea in this method is to incrementally build the graph
-The safety comes from the fact that one can only define edges only when the vertex is being defined.
-The directed edges can only be towards vertices which have been defined previously.
-One can notice an implicit ordering on vertices in this case.
-The structure of the graph is the main property in consideration here.
-Any kind of generic implementation will be treated as vertex labels.
+Consider that the graph is built by a few monadic computations.
 
-For eg,
+1. Define a singleton vertex. `mVertex`
+2. Define an edges. `mEdge`
+
+We have a `State` monad that tracks the definition sequence of
+vertices. This definition sequence is used as a `PartialOrder` while
+defining the graph.
+This ordering states that edges are only possible from newer vertices
+to the older vertices.
+
+
+For example,
 ```
 graph = do
-  x1 <- vertex "x1"
-  x2 <- vertex "x1"
+  mVertex 1 -- order: [1]
+  mEdge 1 2 -- order: [1]
+  mEdge 2 1 -- order: [1, 2]
+  mEdge 5 7 -- order: [1, 2, 5, 7]
   return ()
 ```
-In the example above `x1` and `x2` are not the same vertices.
-They are 2 different vertices with the same label.
-
-See: https://gist.github.com/adithyaov/f87b5b496fd88ef91cfe438dfaf3a955
-
-**Question (Adithya):** Is this kind of an implementation acceptable?
-
-**Response (Andrey):** I don't know: this is a question to be answered by you during GSoC. Your task is to implement the function `runAcyclicMonad`, whose type signature is given below, so that the resulting `Acyclic.AdjacencyMap` is guaranteed to be `consistent`. If you succeed, then the answer is "Yes", if not, then the answer is "No". 
-
-**Problem (Adithya):** The main problem is that, in a way, to create the graph one needs to know the topological sorting of the graph itself. So for implementing something like `scc` one needs to topologically sort the strongly connected components and then construct the graph! 
-
-**Comment (Andrey):** I don't understand why `scc` is mixed into this requirement. This requirement has nothing to do with strongly connected components. The goal is to provide a way to construct acyclic graphs using `do`-notation. I don't know if this is achievable, but `scc` is not a part of this requirement at all.
 
 ```haskell
 data AcyclicMonad a
@@ -167,4 +166,4 @@ topSort :: Ord a => Acyclic.AdjacencyMap a -> [a]
 
 # Status
 
-A first prototype available here: https://github.com/snowleopard/alga/pull/199.
+Track the current development at: https://github.com/snowleopard/alga/pull/203.
