@@ -125,7 +125,8 @@ transitiveClosure :: Ord a => Acyclic.AdjacencyMap a -> Acyclic.AdjacencyMap a
 ## Construct an acyclic graph via the "acyclic monad" (low priority)
 
 The priority of this requirement is low, because it seems to work only for graphs that are fixed at compile time. (**Andrey:** Is this really true?)
-(**Adithya:** I cannot answer the yet, but seems to be the case.)
+
+(**Adithya:** I cannot answer the question yet, but seems to be the case.)
 
 Consider that the graph is built by a few monadic computations.
 
