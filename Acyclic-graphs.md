@@ -141,7 +141,7 @@ to the older vertices.
 
 
 For example,
-```
+```haskell
 graph = do
   mVertex 1 -- order: [1]
   mEdge 1 2 -- order: [1]
