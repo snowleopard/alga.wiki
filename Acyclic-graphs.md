@@ -130,8 +130,8 @@ The priority of this requirement is low, because it seems to work only for graph
 
 Consider that the graph is built by a few monadic computations.
 
-1. Define a singleton vertex. `mVertex`
-2. Define an edges. `mEdge`
+1. Define a singleton vertex. `singleton`
+2. Define an edge. `vertexFrom`
 
 We have a `State` monad that tracks the definition sequence of
 vertices. This definition sequence is used as a `PartialOrder` while
@@ -143,10 +143,10 @@ to the older vertices.
 For example,
 ```haskell
 graph = do
-  mVertex 1 -- order: [1]
-  mEdge 1 2 -- order: [1]
-  mEdge 2 1 -- order: [1, 2]
-  mEdge 5 7 -- order: [1, 2, 5, 7]
+  a <- singleton 1           -- order: [1]
+  b <- 2 `vertexFrom` [a]    -- order: [1, 2]
+  c <- 1 `vertexFrom` [a, b] -- order: [1, 2]
+  d <- 4 `vertexForm` [c]    -- order: [1, 2] -- Compilation error
   return ()
 ```
 
