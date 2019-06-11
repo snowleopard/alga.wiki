@@ -145,8 +145,8 @@ For example,
 graph = do
   a <- singleton 1           -- order: [1]
   b <- 2 `vertexFrom` [a]    -- order: [1, 2]
-  c <- 1 `vertexFrom` [a, b] -- order: [1, 2]
-  d <- 4 `vertexForm` [c]    -- order: [1, 2] -- Compilation error
+  c <- 1 `vertexFrom` [a, b] -- order: [1, 2] -- (c == singleton 1)
+  d <- 4 `vertexForm` [c]    -- order: [1, 2]
   return ()
 ```
 
