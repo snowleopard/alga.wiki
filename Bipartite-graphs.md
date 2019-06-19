@@ -58,7 +58,7 @@ Though this approach simplifies (and maybe optimizes) reusing existing algorithm
 
 # Tasks
 
-## Conversions
+## Conversions (in progress)
 
 We might need the following conversion functions:
 
@@ -75,7 +75,7 @@ fromAdjacencyMap :: (Ord a, Ord b) => AM.AdjacencyMap (Either a b) -> AdjacencyM
 toAdjacencyMap :: (Ord a, Ord b) => AdjacencyMap a b -> AM.AdjacencyMap (Either a b)
 ```
 
-## Checking graph for being bipartite
+## Checking graph for being bipartite (in progress)
 
 **Andrey:** There is an interesting algorithm lurking somewhere here, which would detect whether a graph is actually bipartite and will split it in parts. Something like this:
 
