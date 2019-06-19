@@ -58,7 +58,7 @@ Though this approach simplifies (and maybe optimizes) reusing existing algorithm
 
 # Tasks
 
-## Conversions (in progress)
+## Conversions (in review)
 
 We might need the following conversion functions:
 
@@ -85,7 +85,7 @@ toBipartite :: Graph a -> Maybe (Bipartite.AdjacencyMap a a)
 
 **Vasily**: This is the part in which I was not very accurate. Indeed, I meant exactly this. I also thought that one may need some proof for the graph being not bipartite to return `Either ProofType (Bipartite.AdjacencyMap a a)`. The only one I can think of right now is returning an odd cycle, but it looks like it's too complicated and no one will ever need it. 
 
-## Alga-style construction primitives
+## Alga-style construction primitives (in review)
 
 Why don't we make it a `Graph.Class.Graph` instance?
 
