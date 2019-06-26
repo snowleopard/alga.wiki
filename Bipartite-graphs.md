@@ -80,7 +80,7 @@ toAdjacencyMap :: (Ord a, Ord b) => AdjacencyMap a b -> AM.AdjacencyMap (Either 
 **Andrey:** There is an interesting algorithm lurking somewhere here, which would detect whether a graph is actually bipartite and will split it in parts. Something like this:
 
 ```haskell
-detectParts :: AdjacencyMap a -> Maybe (Bipartite.AdjacencyMap a a)
+detectParts :: AM.AdjacencyMap a -> Maybe (Bipartite.AdjacencyMap a a)
 ```
 
 **Vasily**: This is the part in which I was not very accurate. Indeed, I meant exactly this. I also thought that one may need some proof for the graph being not bipartite to return `Either ProofType (Bipartite.AdjacencyMap a a)`. The only one I can think of right now is returning an odd cycle, but it looks like it's too complicated and no one will ever need it. 
