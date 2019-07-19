@@ -167,6 +167,22 @@ Since the graph is acyclic, we are guaranteed that it can be topologically sorte
 topSort :: Ord a => Acyclic.AdjacencyMap a -> [a]
 ```
 
+# Using `scc` for quick and safe construction of acyclic graphs
+
+We could do the following:
+
+```haskell
+toAcyclic :: AdjacencyMap a -> Acyclic.AdjacencyMap a
+toAcyclic am = AAM (Map.map (NonEmpty.head . NonEmpty.vertexList1) aam)
+  where
+    AAM aam = scc am 
+```
+
+This is 1) safe, 2) convenient, 3) complete, i.e. any acyclic graph can be constructed in this way.
+
+However, if the given graph does have a cycle, the result will contain only one vertex from each
+strongly-connected component, which may cause errors at the user side.
+
 # Status
 
 Track the current development at: https://github.com/snowleopard/alga/pull/203.
