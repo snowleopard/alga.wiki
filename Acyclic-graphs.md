@@ -172,8 +172,8 @@ topSort :: Ord a => Acyclic.AdjacencyMap a -> [a]
 We could do the following:
 
 ```haskell
-toAcyclic :: AdjacencyMap a -> Acyclic.AdjacencyMap a
-toAcyclic am = AAM (Map.map (NonEmpty.head . NonEmpty.vertexList1) aam)
+shrink :: AdjacencyMap a -> Acyclic.AdjacencyMap a
+shrink am = AAM (Map.map (NonEmpty.head . NonEmpty.vertexList1) aam)
   where
     AAM aam = scc am 
 ```
